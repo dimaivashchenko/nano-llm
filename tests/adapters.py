@@ -9,7 +9,7 @@ import torch
 from jaxtyping import Bool, Float, Int
 from torch import Tensor
 
-from nano_llm.tokenization import train_bpe
+from nano_llm.tokenization.train_tokenization import train_bpe
 
 
 def run_linear(

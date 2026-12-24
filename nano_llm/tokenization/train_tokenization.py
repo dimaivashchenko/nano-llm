@@ -5,7 +5,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from itertools import pairwise
 
-from nano_llm.pretokenization_helper import ENCODING, parallel_process_pre_token_frequencies
+from nano_llm.tokenization.pretokenization_helper import ENCODING, parallel_process_pre_token_frequencies
 
 Pair = tuple[bytes, bytes]
 

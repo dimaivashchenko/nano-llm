@@ -9,6 +9,7 @@ import torch
 from jaxtyping import Bool, Float, Int
 from torch import Tensor
 
+from nano_llm.modules.linear import Linear
 from nano_llm.tokenization.tokenizer import Tokenizer
 from nano_llm.tokenization.train_tokenization import train_bpe
 
@@ -31,8 +32,10 @@ def run_linear(
     Returns:
         Float[Tensor, "... d_out"]: The transformed output of your linear module.
     """
+    linear = Linear(in_features=d_in, out_features=d_out, device = "meta")
+    linear.load_state_dict({"W": weights}, assign = True)
 
-    raise NotImplementedError
+    return linear(in_features)
 
 
 def run_embedding(

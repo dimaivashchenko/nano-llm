@@ -9,6 +9,7 @@ import torch
 from jaxtyping import Bool, Float, Int
 from torch import Tensor
 
+from nano_llm.modules.embedding import Embedding
 from nano_llm.modules.linear import Linear
 from nano_llm.tokenization.tokenizer import Tokenizer
 from nano_llm.tokenization.train_tokenization import train_bpe
@@ -56,8 +57,9 @@ def run_embedding(
     Returns:
         Float[Tensor, "... d_model"]: Batch of embeddings returned by your Embedding layer.
     """
-
-    raise NotImplementedError
+    embedding = Embedding(vocab_size, d_model, device="meta")
+    embedding.load_state_dict({"embedding": weights}, assign=True)
+    return embedding(token_ids)
 
 
 def run_swiglu(

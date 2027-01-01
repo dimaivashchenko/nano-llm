@@ -12,6 +12,7 @@ from torch import Tensor
 from nano_llm.modules.RMSNorm import RMSNorm
 from nano_llm.modules.embedding import Embedding
 from nano_llm.modules.linear import Linear
+from nano_llm.modules.swiglu import SwiGLU
 from nano_llm.tokenization.tokenizer import Tokenizer
 from nano_llm.tokenization.train_tokenization import train_bpe
 
@@ -92,7 +93,10 @@ def run_swiglu(
     # swiglu.w1.weight.data = w1_weight
     # swiglu.w2.weight.data = w2_weight
     # swiglu.w3.weight.data = w3_weight
-    raise NotImplementedError
+    swigllu = SwiGLU(d_model, d_ff)
+    swigllu.load_state_dict({"w1": w1_weight, "w2": w2_weight, "w3": w3_weight})
+
+    return swigllu(in_features)
 
 
 def run_scaled_dot_product_attention(

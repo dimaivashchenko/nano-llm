@@ -12,6 +12,7 @@ from torch import Tensor
 from nano_llm.modules.RMSNorm import RMSNorm
 from nano_llm.modules.embedding import Embedding
 from nano_llm.modules.linear import Linear
+from nano_llm.modules.rope import RoPE
 from nano_llm.modules.swiglu import SwiGLU
 from nano_llm.tokenization.tokenizer import Tokenizer
 from nano_llm.tokenization.train_tokenization import train_bpe
@@ -213,7 +214,9 @@ def run_rope(
     Returns:
         Float[Tensor, " ... sequence_length d_k"]: Tensor with RoPEd input.
     """
-    raise NotImplementedError
+    rope = RoPE(theta, d_k, max_seq_len)
+
+    return rope(in_query_or_key, token_positions)
 
 
 def run_transformer_block(
